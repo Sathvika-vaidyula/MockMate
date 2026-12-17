@@ -9,3 +9,26 @@ database-backups/
 
 # Coverage reports
 coverage/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database backups
+database-backups/
+
+# Coverage reports
+coverage/
+
+# Logs
+*.log

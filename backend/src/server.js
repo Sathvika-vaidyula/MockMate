@@ -3,7 +3,6 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-// Database
 const connectDB = require("./config/db");
 
 // Routes
@@ -16,6 +15,7 @@ const availabilityRoutes = require("./routes/availabilityRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const interviewerBookingRoutes = require("./routes/interviewerBookingRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
+
 const app = express();
 
 // Middleware
@@ -27,31 +27,31 @@ app.get("/", (req, res) => {
   res.send("MockMate Backend API is running!");
 });
 
-// Public routes - no authentication required
+// API routes
 app.use("/api", publicRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/feedback", feedbackRoutes);
-// Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/interviewer-bookings", interviewerBookingRoutes);
-// Candidate routes - candidate authentication required
 app.use("/api/candidates", candidateRoutes);
-
-// Interviewer routes - interviewer authentication required
 app.use("/api/interviewers", interviewerRoutes);
-
-// Admin routes - admin authentication required
 app.use("/api/admin", adminRoutes);
 app.use("/api/availability", availabilityRoutes);
-// Server configuration
+
+// Local development server
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  await connectDB();
+if (require.main === module) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`MockMate server running on port ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Server startup failed:", error.message);
+      process.exit(1);
+    });
+}
 
-  app.listen(PORT, () => {
-    console.log(`MockMate server running on http://localhost:${PORT}`);
-  });
-};
-
-startServer();
+module.exports = app;
