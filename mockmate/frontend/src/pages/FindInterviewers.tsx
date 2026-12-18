@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import {
   Search,
   Video,
-  Star,
   Briefcase,
   Clock,
   ArrowRight,
@@ -42,10 +41,6 @@ function FindInterviewers() {
   const [selectedSkill, setSelectedSkill] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const user = JSON.parse(
-    sessionStorage.getItem("mockmateUser") || "{}"
-  );
 
   useEffect(() => {
     const fetchInterviewers = async () => {
@@ -111,10 +106,8 @@ function FindInterviewers() {
 
   return (
     <div className="min-h-screen bg-[#080B18] text-white flex">
-
       {/* Sidebar */}
       <aside className="hidden md:flex w-64 bg-[#111629] border-r border-white/10 p-6 flex-col">
-
         <div className="flex items-center gap-3 mb-12">
           <Video size={30} className="text-violet-400" />
           <h1 className="text-2xl font-bold">MockMate</h1>
@@ -162,7 +155,6 @@ function FindInterviewers() {
 
       {/* Main Content */}
       <main className="flex-1 p-6 md:p-10">
-
         {/* Header */}
         <div className="mb-9">
           <p className="text-violet-400 text-sm font-semibold">
@@ -181,7 +173,6 @@ function FindInterviewers() {
 
         {/* Search and Filter */}
         <div className="flex flex-col lg:flex-row gap-4 mb-8">
-
           <div className="flex items-center gap-3 bg-[#111629] border border-white/10 rounded-xl px-4 flex-1">
             <Search className="text-gray-500" size={20} />
 
@@ -254,7 +245,6 @@ function FindInterviewers() {
         {/* Interviewer Cards */}
         {!loading && !error && (
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-
             {filteredInterviewers.map((interviewer) => {
               const name =
                 interviewer.user?.name ||
@@ -273,7 +263,6 @@ function FindInterviewers() {
                   key={interviewer._id}
                   className="bg-[#111629] border border-white/10 rounded-2xl p-6 hover:border-violet-500/50 transition duration-300"
                 >
-
                   {/* Profile */}
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-xl font-bold">
@@ -281,9 +270,7 @@ function FindInterviewers() {
                     </div>
 
                     <div>
-                      <h3 className="font-bold text-lg">
-                        {name}
-                      </h3>
+                      <h3 className="font-bold text-lg">{name}</h3>
 
                       <p className="text-violet-400 text-sm">
                         {interviewer.currentRole || "Professional"}
@@ -330,9 +317,7 @@ function FindInterviewers() {
                   {/* Rate */}
                   <div className="flex items-center justify-between border-t border-white/10 pt-5">
                     <div>
-                      <p className="text-gray-500 text-xs">
-                        Hourly Rate
-                      </p>
+                      <p className="text-gray-500 text-xs">Hourly Rate</p>
 
                       <p className="font-bold text-lg">
                         {interviewer.hourlyRate != null
@@ -351,14 +336,11 @@ function FindInterviewers() {
                       <ArrowRight size={16} />
                     </button>
                   </div>
-
                 </div>
               );
             })}
-
           </div>
         )}
-
       </main>
     </div>
   );

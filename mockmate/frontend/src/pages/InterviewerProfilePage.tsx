@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
-  UserRound,
   Briefcase,
   Building2,
   Code,
@@ -177,7 +176,6 @@ function InterviewerProfilePage() {
   return (
     <div className="min-h-screen bg-[#080B18] text-white p-6 md:p-10">
       <div className="max-w-4xl mx-auto">
-
         <button
           onClick={() => navigate("/interviewer/dashboard")}
           className="flex items-center gap-2 text-gray-400 hover:text-white mb-6"
@@ -228,24 +226,17 @@ function InterviewerProfilePage() {
           onSubmit={handleSave}
           className="bg-[#11182D] border border-white/10 rounded-2xl p-6 md:p-8 space-y-6"
         >
-
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Current Professional Role
             </label>
 
             <div className="relative">
-              <Briefcase
-                className="absolute left-3 top-3.5 text-gray-500"
-                size={18}
-              />
-
+              <Briefcase className="absolute left-3 top-3.5 text-gray-500" size={18} />
               <input
                 required
                 value={profile.currentRole}
-                onChange={(e) =>
-                  handleChange("currentRole", e.target.value)
-                }
+                onChange={(e) => handleChange("currentRole", e.target.value)}
                 placeholder="e.g. Senior Software Engineer"
                 className="w-full bg-[#080B18] border border-white/10 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-indigo-500"
               />
@@ -258,17 +249,11 @@ function InterviewerProfilePage() {
             </label>
 
             <div className="relative">
-              <Building2
-                className="absolute left-3 top-3.5 text-gray-500"
-                size={18}
-              />
-
+              <Building2 className="absolute left-3 top-3.5 text-gray-500" size={18} />
               <input
                 required
                 value={profile.company}
-                onChange={(e) =>
-                  handleChange("company", e.target.value)
-                }
+                onChange={(e) => handleChange("company", e.target.value)}
                 placeholder="e.g. Google"
                 className="w-full bg-[#080B18] border border-white/10 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-indigo-500"
               />
@@ -281,19 +266,13 @@ function InterviewerProfilePage() {
             </label>
 
             <div className="relative">
-              <Clock
-                className="absolute left-3 top-3.5 text-gray-500"
-                size={18}
-              />
-
+              <Clock className="absolute left-3 top-3.5 text-gray-500" size={18} />
               <input
                 type="number"
                 min="0"
                 required
                 value={profile.experience}
-                onChange={(e) =>
-                  handleChange("experience", Number(e.target.value))
-                }
+                onChange={(e) => handleChange("experience", Number(e.target.value))}
                 className="w-full bg-[#080B18] border border-white/10 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-indigo-500"
               />
             </div>
@@ -305,11 +284,7 @@ function InterviewerProfilePage() {
             </label>
 
             <div className="relative">
-              <Code
-                className="absolute left-3 top-3.5 text-gray-500"
-                size={18}
-              />
-
+              <Code className="absolute left-3 top-3.5 text-gray-500" size={18} />
               <input
                 required
                 value={skillsInput}
@@ -347,19 +322,13 @@ function InterviewerProfilePage() {
             </label>
 
             <div className="relative">
-              <DollarSign
-                className="absolute left-3 top-3.5 text-gray-500"
-                size={18}
-              />
-
+              <DollarSign className="absolute left-3 top-3.5 text-gray-500" size={18} />
               <input
                 type="number"
                 min="0"
                 required
                 value={profile.hourlyRate}
-                onChange={(e) =>
-                  handleChange("hourlyRate", Number(e.target.value))
-                }
+                onChange={(e) => handleChange("hourlyRate", Number(e.target.value))}
                 className="w-full bg-[#080B18] border border-white/10 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-indigo-500"
               />
             </div>
@@ -377,7 +346,6 @@ function InterviewerProfilePage() {
               ? "Update Profile"
               : "Create Profile"}
           </button>
-
         </form>
       </div>
     </div>
