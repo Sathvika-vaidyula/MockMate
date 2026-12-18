@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Clock,
   CheckCircle2,
-  XCircle,
   RefreshCw,
   Users,
   CalendarCheck,
@@ -188,9 +187,6 @@ const AdminBookings = () => {
   return (
     <div className="min-h-screen bg-[#080812] p-6 text-white md:p-10">
       <div className="mx-auto max-w-7xl">
-
-        {/* HEADER */}
-
         <button
           onClick={() => navigate("/admin/dashboard")}
           className="mb-8 flex items-center gap-2 text-gray-400 transition hover:text-white"
@@ -227,18 +223,13 @@ const AdminBookings = () => {
           </button>
         </div>
 
-        {/* ERROR */}
-
         {error && (
           <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
             {error}
           </div>
         )}
 
-        {/* STATISTICS */}
-
         <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
           <div className="rounded-xl border border-white/10 bg-white/5 p-5">
             <CalendarDays className="mb-3 text-violet-400" size={23} />
             <p className="text-sm text-gray-400">Total Bookings</p>
@@ -272,10 +263,7 @@ const AdminBookings = () => {
           </div>
         </div>
 
-        {/* SEARCH AND FILTER */}
-
         <div className="mb-6 flex flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-5 md:flex-row">
-
           <div className="relative flex-1">
             <Search
               className="absolute left-3 top-3 text-gray-500"
@@ -307,10 +295,7 @@ const AdminBookings = () => {
           </select>
         </div>
 
-        {/* BOOKING LIST */}
-
         <div className="space-y-4">
-
           {loading ? (
             <div className="rounded-xl border border-white/10 bg-white/5 py-12 text-center text-gray-400">
               Loading bookings...
@@ -337,11 +322,7 @@ const AdminBookings = () => {
                 className="rounded-xl border border-white/10 bg-white/5 p-5"
               >
                 <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-
-                  {/* PARTICIPANTS */}
-
                   <div className="grid flex-1 gap-5 md:grid-cols-2">
-
                     <div>
                       <p className="mb-2 text-xs uppercase tracking-wider text-gray-500">
                         Candidate
@@ -349,7 +330,6 @@ const AdminBookings = () => {
 
                       <div className="flex items-center gap-2">
                         <Users size={17} className="text-violet-400" />
-
                         <p className="font-semibold">
                           {getCandidateName(booking)}
                         </p>
@@ -367,7 +347,6 @@ const AdminBookings = () => {
 
                       <div className="flex items-center gap-2">
                         <Users size={17} className="text-violet-400" />
-
                         <p className="font-semibold">
                           {getInterviewerName(booking)}
                         </p>
@@ -379,10 +358,7 @@ const AdminBookings = () => {
                     </div>
                   </div>
 
-                  {/* BOOKING DETAILS */}
-
                   <div className="flex flex-wrap items-center gap-5 lg:min-w-[280px] lg:justify-end">
-
                     <div>
                       <div className="flex items-center gap-2 text-sm text-gray-300">
                         <CalendarDays
